@@ -1,0 +1,40 @@
+<app-layer-toggle-bar
+  [visibility]="layerVisibility"
+  (toggle)="toggleLayer($event)">
+</app-layer-toggle-bar>
+<app-import-itineraire
+  [data]="data.itineraires"
+  [importedNumLiList]="importedNumLiList"
+  (importLayer)="handleImportLayer($event)"
+  (removeLayer)="handleRemoveLayer($event)">
+</app-import-itineraire>
+<div id="mapContainer">
+  <app-popup-on-map
+    *ngIf="popup && popupPixel"
+    [x]="popupPixel.x"
+    [y]="popupPixel.y"
+    [title]="popup.title"
+    [content1]="popup.content1"
+    [content2]="popup.content2"
+    [style.left.px]="popupPixel.x"
+    [style.top.px]="popupPixel.y"
+    (closed)="closePopup()">
+  </app-popup-on-map>
+  <div 
+    class="entity-selector" 
+    *ngIf="selectionList" 
+    [style.left.px]="selectionList.selectx" 
+    [style.top.px]="selectionList.selecty">
+    <ul>
+      <li 
+        *ngFor="let f of selectionList.features" 
+        (click)="handleItineraireClick(f)"
+        (mouseenter)="hoverItineraireFromList(f.object.properties.id)"
+        (mouseleave)="hoverItineraireFromList(null)">
+        {{ f.object.properties.num_it || 'Itinéraire sans nom' }}
+      </li>
+    </ul>
+  </div>
+
+</div>
+

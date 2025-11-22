@@ -1,0 +1,35 @@
+@use 'variables_scss' as *;
+
+// gestion bouton toggle couche
+.layer-toggle-bar {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.5rem 1rem;
+  gap: 1rem;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  border: none;
+  box-shadow: $color-box-shadow;
+  background-color: $color-background-element;
+  backdrop-filter: blur(4px);
+}
+
+.layer-toggle-bar button {
+  background-color: $color-background-element;
+  border: none;
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  color: white;
+}
+
+.layer-toggle-bar button.active {
+  background-color: $color-background-element-active;
+  color: white;
+}

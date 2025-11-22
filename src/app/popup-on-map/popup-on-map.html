@@ -1,0 +1,24 @@
+<div class="popup-content">
+  <button class="close-btn" (click)="onClose()">×</button>
+  <strong>{{ title }}</strong>
+
+  <div class="tabs">
+    <button 
+      [class.active]="activeTab === 'tab1'" 
+      (click)="selectTab('tab1')">
+      Infos
+    </button>
+    <button 
+      *ngIf="content2" 
+      [class.active]="activeTab === 'tab2'" 
+      (click)="selectTab('tab2')">
+      Détails
+    </button>
+  </div>
+
+  <div class="tab-content">
+    <span *ngIf="activeTab === 'tab1'">{{ content1 }}</span>
+    <span *ngIf="activeTab === 'tab2' && content2">{{ content2 }}</span>
+  </div>
+  <div class="popup-arrow"></div>
+</div>

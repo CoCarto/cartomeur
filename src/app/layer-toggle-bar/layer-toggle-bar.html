@@ -1,0 +1,9 @@
+<!-- layer-toggle-bar.html -->
+<div class="layer-toggle-bar">
+  <button 
+    *ngFor="let layer of layerKeys"
+    [class.active]="visibility[layer]"
+    (click)="toggleLayer(layer)">
+    {{ layer | titlecase }}
+  </button>
+</div>

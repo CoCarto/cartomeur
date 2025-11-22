@@ -1,0 +1,23 @@
+<div class="import-panel" [class.closed]="closed">
+  <button class="toggle-panel" (click)="togglePanel()">
+    {{ closed ? '▶' : '◀' }}
+  </button>
+
+  <div *ngIf="!closed">
+    <h3>Importer des itinéraires</h3>
+    <label for="select-li">Choisissez un num_li :</label>
+    <select #select (change)="selectNumLi(select.value)">
+      <option *ngFor="let li of uniqueNumLi" [value]="li">{{ li }}</option>
+    </select>
+
+    <div *ngIf="importedNumLiList.length > 0" class="loaded-list">
+      <p>Lignes chargées :</p>
+      <ul>
+        <li *ngFor="let li of importedNumLiList" class="icon-wrapper">
+          <img [src]="'/icons/' + li + '.png'" [alt]="li" height="40" width="40" />
+          <button (click)="removeLayer.emit(li)" title="Supprimer" class="icon-remove">❌</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

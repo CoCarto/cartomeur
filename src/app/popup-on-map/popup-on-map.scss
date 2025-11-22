@@ -1,0 +1,70 @@
+@use 'variables_scss' as *;
+$popup-arrow-size : 8px;
+
+
+:host {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - #{$popup-arrow-size}));
+  z-index: 999;
+  background: $color-background-element;
+  color : $color-text-element;
+  padding: 0.5rem;
+  border: none;//1px solid #ccc;
+  border-radius: 5px;
+  pointer-events: auto;
+
+  .close-btn {
+    position: absolute;
+    cursor: pointer;
+    top: 4px;
+    right: 6px;
+    border: none;
+    background: none;
+    font-size: 1rem;
+  }
+
+  .tabs {
+    display: flex;
+    color: $color-text-element;
+    border-bottom: none;//1px solid #ccc;
+    margin-top: 0.5rem;
+
+    button {
+      background: none;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-weight: 500;
+      color: $color-text-element;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s, background-color 0.2s;
+
+      &:hover {
+        background-color: $color-background-element-hover;
+      }
+
+      &.active {
+        border-bottom: 2px solid $color-text-element-active;
+        color: $color-text-element-active;
+        font-weight: bold;
+      }
+    }
+  }
+
+  .tab-content {
+    padding: 0.5rem 0;
+  }
+
+  .popup-arrow {
+    position: absolute;
+    bottom: -$popup-arrow-size;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: $popup-arrow-size solid transparent;
+    border-right: $popup-arrow-size solid transparent;
+    border-top: $popup-arrow-size solid $color-background-element;
+    filter: drop-shadow(0 -1px 1px rgba(0, 0, 0, 0.1));
+  }
+}
